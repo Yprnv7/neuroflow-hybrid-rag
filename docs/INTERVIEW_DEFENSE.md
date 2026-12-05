@@ -1,4 +1,4 @@
-# NeuroFlow Hybrid RAG — Interview Defense Guide
+# NeuroFlow Hybrid RAG: Interview Defense Guide
 
 ## 1. The 30-Second Elevator Pitch
 "I built **NeuroFlow Hybrid RAG** to solve a critical limitation of vector-only retrieval in enterprise and technical domains: pure dense embeddings struggle with exact lexical tokens like error codes, drug molecules, and regulatory IDs, while keyword search fails on semantic paraphrasing. 

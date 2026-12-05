@@ -51,7 +51,7 @@ curl -X POST "http://localhost:8000/v1/search" \
 
 ## Why I Built This
 
-Pure dense embedding retrieval fails in enterprise and regulatory contexts on exact alphanumeric tokens—such as error codes, drug names, SKUs, and statutory section numbers. Conversely, pure keyword search fails whenever users phrase questions with synonyms or conceptual paraphrases. Furthermore, repeated organizational queries burn LLM tokens and increase round-trip latency. I built NeuroFlow to combine sparse lexical precision with dense semantic recall, layered with a tenant-isolated semantic cache that cuts repeated query latency to under 1 ms while respecting GDPR erasure.
+Pure dense embedding retrieval fails in enterprise and regulatory contexts on exact alphanumeric tokens (such as error codes, drug names, SKUs, and statutory section numbers). Conversely, pure keyword search fails whenever users phrase questions with synonyms or conceptual paraphrases. Furthermore, repeated organizational queries burn LLM tokens and increase round-trip latency. I built NeuroFlow to combine sparse lexical precision with dense semantic recall, layered with a tenant-isolated semantic cache that cuts repeated query latency to under 1 ms while respecting GDPR erasure.
 
 ---
 

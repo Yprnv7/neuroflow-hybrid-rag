@@ -8,7 +8,7 @@
 
 ## 1. Executive Summary
 
-A critical audit of `scripts/evaluate_beir.py` and the initial benchmark report in `docs/BENCHMARKS.md` revealed that the reported metrics—specifically **NDCG@10 = 1.0000**, **Recall@10 = 1.0000**, and **$p95$ Latency = 0.25 ms**—were artifacts of a synthetic testing harness rather than genuine empirical evaluation on the BEIR SciFact benchmark. 
+A critical audit of `scripts/evaluate_beir.py` and the initial benchmark report in `docs/BENCHMARKS.md` revealed that the reported metrics, specifically **NDCG@10 = 1.0000**, **Recall@10 = 1.0000**, and **$p95$ Latency = 0.25 ms**, were artifacts of a synthetic testing harness rather than genuine empirical evaluation on the BEIR SciFact benchmark. 
 
 In zero-shot information retrieval, perfect scores ($1.0000$) do not occur on standard research benchmarks. Published SOTA retrievers on SciFact score between **$0.66$ and $0.78$ NDCG@10**. Furthermore, running a 6-layer Cross-Encoder (`ms-marco-MiniLM-L-6-v2`) over 25 candidate passages on CPU takes **$15$ to $40\text{ ms}$**, making a $0.25\text{ ms}$ tail latency physically impossible for neural reranking.
 
