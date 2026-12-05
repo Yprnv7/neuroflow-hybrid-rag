@@ -21,18 +21,20 @@ class DenseEncoder:
             try:
                 from sentence_transformers import SentenceTransformer
                 self._model = SentenceTransformer(model_name)
-                self.dimension = self._model.get_sentence_embedding_dimension()
+                dim = self._model.get_sentence_embedding_dimension()
+                if dim is not None:
+                    self.dimension = dim
             except Exception:
                 self.fallback = True
 
     def encode(self, texts: List[str]) -> np.ndarray:
         if not self.fallback and self._model is not None:
-            return self._model.encode(texts, convert_to_numpy=True, normalize_embeddings=True)
+            return np.asarray(self._model.encode(texts, convert_to_numpy=True, normalize_embeddings=True))
 
         return self._hash_encode(texts)
 
     def encode_one(self, text: str) -> np.ndarray:
-        return self.encode([text])[0]
+        return np.asarray(self.encode([text])[0])
 
     def _hash_encode(self, texts: List[str]) -> np.ndarray:
         dim = self.dimension

@@ -1,6 +1,7 @@
 import time
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
+import numpy as np
 from fastapi import FastAPI, status
 from pydantic import BaseModel, Field
 
@@ -24,7 +25,7 @@ reranker = CrossEncoderReranker(fallback=True)
 cache = SemanticCache(similarity_threshold=0.92)
 
 all_chunks: List[Dict[str, Any]] = []
-chunk_embeddings: List[Any] = []
+chunk_embeddings: Optional[np.ndarray] = None
 
 
 class IngestDoc(BaseModel):
@@ -104,7 +105,7 @@ def query_pipeline(req: QueryRequest):
     # Dense vector cosine similarity
     t_dense_start = time.perf_counter()
     dense_hits = []
-    if len(all_chunks) > 0 and len(chunk_embeddings) > 0:
+    if len(all_chunks) > 0 and chunk_embeddings is not None and len(chunk_embeddings) > 0:
         sims = chunk_embeddings @ q_vec
         indices = [i for i, c in enumerate(all_chunks) if c["tenant_id"] == req.tenant_id]
         if indices:
@@ -121,6 +122,7 @@ def query_pipeline(req: QueryRequest):
 
     # 4. Cross-Encoder Reranking
     t_rerank_start = time.perf_counter()
+    final_results: List[Dict[str, Any]]
     if req.enable_rerank and top_candidates:
         final_ranked = reranker.rerank(req.query, top_candidates, top_k=req.top_k)
         final_results = [{"chunk": c, "rerank_score": s} for c, s in final_ranked]
@@ -160,6 +162,6 @@ def gdpr_forget_tenant(tenant_id: str):
         chunk_embeddings = encoder.encode([c["text"] for c in all_chunks])
     else:
         bm25.index([])
-        chunk_embeddings = []
+        chunk_embeddings = None
 
     return {"status": "erased", "tenant_id": tenant_id, "cache_entries_removed": removed_cache}

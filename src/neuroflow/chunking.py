@@ -1,4 +1,4 @@
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 
 def chunk_text(
@@ -7,7 +7,7 @@ def chunk_text(
     tenant_id: str,
     chunk_size: int = 512,
     chunk_overlap: int = 64,
-    metadata: Dict[str, Any] = None
+    metadata: Optional[Dict[str, Any]] = None
 ) -> List[Dict[str, Any]]:
     """
     Token-aware and header-aware chunker.

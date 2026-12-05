@@ -1,7 +1,7 @@
 import math
 import re
 from collections import Counter
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 _TOKEN_RE = re.compile(r"\b[a-zA-Z0-9_\-\.]{2,}\b")
 
@@ -50,7 +50,7 @@ class BM25Index:
 
         self.avg_doc_len = total_tokens / len(chunks) if chunks else 0.0
 
-    def search(self, query: str, tenant_id: str = None, top_k: int = 50) -> List[Tuple[Dict[str, Any], float]]:
+    def search(self, query: str, tenant_id: Optional[str] = None, top_k: int = 50) -> List[Tuple[Dict[str, Any], float]]:
         if not self.chunks:
             return []
 
