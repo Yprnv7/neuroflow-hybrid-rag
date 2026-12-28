@@ -27,8 +27,7 @@ jobs:
           python-version: "3.11"
       - name: Install dependencies
         run: |
-          pip install --upgrade pip
-          pip install -e ".[dev]"
+          pip install --require-hashes -r requirements-dev.lock
       - name: Lint & Type Check (Ruff + Mypy)
         run: |
           ruff check src/ tests/ scripts/
@@ -48,8 +47,7 @@ jobs:
           python-version: "3.11"
       - name: Install dependencies
         run: |
-          pip install --upgrade pip
-          pip install -e ".[dev,eval]"
+          pip install --require-hashes -r requirements-eval.lock
       - name: Run SciFact Retrieval Benchmark
         run: |
           PYTHONPATH=src python scripts/evaluate_beir.py --dataset scifact --limit 50 --output docs/BENCHMARKS.md
